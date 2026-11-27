@@ -1,0 +1,31 @@
+<div class="container relative flex flex-col justify-between py-10 items-center h-screen bg-gray-100 mx-auto">
+  <div class="header">
+    <h1>Chat</h1>
+  </div>
+
+  <div class="chart-display flex flex-col justify-end grow bg-yellow-500 w-full">
+    @for (chat of chats(); track $index) {
+    <div class="flex space-y-2 gap-3 px-3 max-h-full overflow-auto"
+      [ngClass]="chat.user === 'user' ? 'justify-end':'justify-start'">
+
+
+      @if(chat.user === 'user' ){
+      <div class="rounded bg-green-600 px-3 py-1 my-2 text-white w-fit flex">
+        {{chat.message}}
+      </div>
+      } @else {
+      <div class="rounded bg-blue-600 px-3 py-1 my-2 text-white w-fit flex ">
+        {{chat.message}}
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <form [formGroup]="chatForm" class="w-full" (ngSubmit)="onSubmit($event)">
+    <div class="input flex w-full">
+      <input type="text" class="rounded shadow border px-3 py-2 grow" formControlName="chatInput" placeholder="Chat">
+      <button type="submit" class="bg-blue-500 rounded px-3 py-2 text-white">submit</button>
+    </div>
+  </form>
+</div>
